@@ -1,3 +1,5 @@
+from rich import print
+
 def bracket_validator(s: str) -> bool:
 
     fila: list = ["1"]
