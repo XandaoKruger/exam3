@@ -1,24 +1,25 @@
+DIGITS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+
 def number_base_converter(number: str, from_base: int, to_base: int) -> str:
-
-    base: str = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-    pot: str = ""
-
-    if not (2 <= from_base <= 36 and 2 <= to_base <= 36):
+    if not (2 <= from_base <= 32 and 2 <= to_base <= 32) or number == "":
         return "ERROR"
 
-    try:
-        value: int = int(number, from_base)
-    except ValueError:
+    validos: str = DIGITS[:from_base]
+    valor: int = 0
+
+    for x in number:
+        if x not in  validos:
+            return "ERROR"
+        valor = valor * from_base + validos.index(x)
+
+    if valor == 0:
         return "ERROR"
 
-    if value == 0:
-        return "0"
-
-    while value > 0:
-        quoc, remain = divmod(value, to_base)
-        pot += base[remain]
-        value = quoc
-    return pot[::-1]
+    resultado: str = ""
+    while valor > 0:
+        resultado = DIGITS[valor % to_base] + resultado
+        valor //= to_base
+    return resultado
 
 
 

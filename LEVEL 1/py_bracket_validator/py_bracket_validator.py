@@ -13,7 +13,7 @@ def bracket_validator(s: str) -> bool:
             fila.pop()
         elif fila[-1] == "{" and x == "}":
             fila.pop()
-        elif x == "(" or x == "[" or x == "{":
+        elif x == ")" or x == "]" or x == "}":
             fila.append(x)
     return fila == ["1"]
 

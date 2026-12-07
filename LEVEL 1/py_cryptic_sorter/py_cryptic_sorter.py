@@ -1,32 +1,23 @@
 def key(s: str) -> tuple:
-    vogais: str = "aeiou"
-    criterio: tuple = (len(s), s.lower(), sum(x in vogais for x in s.lower()))
-
-    return criterio
-
+    vowels: str = "aeiou"
+    criteria: tuple = (len(s), s.lower(), sum(x in vowels for x in s.lower()))
+    return criteria
 
 def cryptic_sorter(strings: list[str]) -> list[str]:
-    copia: list[str] = strings.copy()
+    copy: str = strings.copy()
 
-    for i in range(1, len(copia)):
-        
-        atual = copia[i]
-        nota_atual = key(atual)
+    for i in range(1, len(copy)):
+        now_pos = copy[i]
+        key_pos = key(now_pos)
+
         j = i - 1
-        
-        while j >= 0 and key(copia[j]) > nota_atual:
-            
-            copia[j + 1] = copia[j]
+
+        while j >= 0 and key(copy[j]) > key_pos:
+            copy[j + 1] = copy[j]
             j -= 1
 
-        copia[j + 1] = atual
+        copy[j + 1] = now_pos
 
-    return copia
-
-# print(key("bb"))
-# print(key("AAaa"))
-# print(key("AA"))
-# print(key("aie"))
-# print(key("to escrevendo QUALQUER coisa por vias de teste"))
+    return copy
 
 print(cryptic_sorter(["aaAAbbBB", "testando", "TestAndo", "cachorro", "dOg", "DoGUInho"]))
