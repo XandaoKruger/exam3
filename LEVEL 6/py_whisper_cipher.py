@@ -1,17 +1,14 @@
 def whisper_cipher(text: str, shift: int) -> str:
 
-    result: list = []
+    res: str = ""
 
-    for c in text:
-        if "a" <= c <= "z":
-            base = ord("a")
-        elif "A" <= c <= "Z":
-            base = ord("A")
+    for x in text:
+        if x.isalpha():
+            base = ord("A") if x.isupper() else ord("a")
+            res += chr((ord(x) - base + shift) % 26 + base)
         else:
-            result.append(c)
-            continue
-        result.append(chr((ord(c) - base + shift) % 26 + base))
-    return "".join(result)
+            res += x
+    return res
 
 
 print(whisper_cipher("hello", 3))

@@ -1,22 +1,15 @@
 def string_sculptor(text: str) -> str:
 
-    lowered: bool = False
-    copy: str = ""
+    res: list = []
+    i = 0
 
-    for c in range(0, len(text)):
-
-        if text[c] == " ":
-            copy += text[c]
-            lowered = False
-        elif text[c].isalpha() and not lowered:
-            copy += text[c].lower()
-            lowered = True
-        elif text[c].isalpha() and lowered:
-            copy += text[c].upper()
-            lowered = False
+    for x in text:
+        if x.isalpha():
+            res.append(x.upper() if i % 2 else x.lower())
+            i += 1
         else:
-            copy += text[c]
-    return copy
+            res.append(x)
+    return "".join(res)
 
 
 print(string_sculptor("hello"))

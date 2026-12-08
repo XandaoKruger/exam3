@@ -8,7 +8,7 @@ def number_base_converter(number: str, from_base: int, to_base: int) -> str:
     valor: int = 0
 
     for x in number:
-        if x not in  validos:
+        if x not in validos:
             return "ERROR"
         valor = valor * from_base + validos.index(x)
 
